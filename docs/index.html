@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="ניהול מזווה ביתי, הצלת מזון ורשימת קניות">
+  <title>המזווה החכם</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">דילוג לתוכן</a>
+
+  <header class="top">
+    <div class="top-row">
+      <h1>המזווה החכם</h1>
+      <button type="button" class="button quiet" id="open-code">קוד גישה</button>
+    </div>
+    <nav aria-label="מסכי האפליקציה">
+      <a href="#home">בית</a>
+      <a href="#inventory">מלאי</a>
+      <a href="#shopping">קניות</a>
+      <a href="#chat">שף המזווה</a>
+      <a href="#log">פעולות הסוכן</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p id="message" class="message" role="status" hidden></p>
+
+    <section id="screen-home" aria-labelledby="home-title">
+      <h2 id="home-title">מצב המזווה</h2>
+      <p id="as-of" class="muted"></p>
+      <ul id="summary" class="summary"></ul>
+      <h3>דורש טיפול</h3>
+      <ul id="attention" class="attention"></ul>
+    </section>
+
+    <section id="screen-inventory" aria-labelledby="inventory-title" hidden>
+      <h2 id="inventory-title">מלאי</h2>
+      <div class="filters">
+        <label>חיפוש לפי שם או ברקוד
+          <input type="search" id="search" autocomplete="off">
+        </label>
+        <label>סינון לפי מצב
+          <select id="filter">
+            <option value="all">כל המוצרים</option>
+            <option value="expired">פג תוקף</option>
+            <option value="near">עומד לפוג</option>
+            <option value="low">מלאי נמוך</option>
+            <option value="out">אזל</option>
+          </select>
+        </label>
+      </div>
+      <p id="count" class="muted" role="status"></p>
+      <table id="table">
+        <thead>
+          <tr>
+            <th scope="col">מוצר</th>
+            <th scope="col">קטגוריה</th>
+            <th scope="col">כמות</th>
+            <th scope="col">תפוגה</th>
+            <th scope="col">מצב</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <section id="screen-shopping" aria-labelledby="shopping-title" hidden>
+      <h2 id="shopping-title">רשימת קניות</h2>
+      <p>המסך בבנייה. כאן אפשר יהיה להוסיף, לערוך ולהסיר מוצרים.</p>
+    </section>
+
+    <section id="screen-chat" aria-labelledby="chat-title" hidden>
+      <h2 id="chat-title">שף המזווה</h2>
+      <p>המסך בבנייה. כאן אפשר יהיה להתייעץ על מתכונים לפי המלאי.</p>
+      <p class="muted">המערכת מיועדת לנתונים סינתטיים בלבד. אין להזין מידע אישי.</p>
+    </section>
+
+    <section id="screen-log" aria-labelledby="log-title" hidden>
+      <h2 id="log-title">פעולות הסוכן</h2>
+      <p>המסך בבנייה. כאן יוצגו פעולות הסוכן והאישורים הממתינים.</p>
+    </section>
+  </main>
+
+  <dialog id="code-dialog" aria-labelledby="code-title">
+    <form id="code-form">
+      <h2 id="code-title">קוד גישה</h2>
+      <p>הקוד נדרש לשינוי נתונים ולצ'אט. הוא נשמר עד סגירת הלשונית.</p>
+      <label>קוד
+        <input type="password" id="code-input" autocomplete="off" required>
+      </label>
+      <p id="code-message" class="form-message" role="status"></p>
+      <div class="actions">
+        <button type="submit" class="button" id="code-submit">בדיקת הקוד</button>
+        <button type="button" class="button quiet" id="code-cancel">ביטול</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
